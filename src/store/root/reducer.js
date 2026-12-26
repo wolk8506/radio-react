@@ -42,6 +42,8 @@ const themeMainWeather = createReducer('weatherCard', builder => {
 const themeNewYear = createReducer(
   {
     snow: false,
+    garland: false,
+    frost: false,
     timer: false,
     sugrob: false,
     blueWhiteIgloo: false,

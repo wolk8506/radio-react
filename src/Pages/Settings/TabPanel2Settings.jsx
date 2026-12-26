@@ -38,6 +38,22 @@ export const TabPanel2Settings = () => {
         control={<CustomSwitch checked={state.snow} onChange={handleChange} name="snow" />}
         label={state.snow ? 'выключить' : 'включить'}
       />
+
+      <FormLabel id="controlled-radio-widget">Гирлянда</FormLabel>
+      <FormControlLabel
+        labelPlacement="start"
+        sx={{ width: '100%', justifyContent: 'space-between', m: 0 }}
+        control={<CustomSwitch checked={state.garland} onChange={handleChange} name="garland" />}
+        label={state.garland ? 'выключить' : 'включить'}
+      />
+
+      <FormLabel id="controlled-radio-widget">Иней на карточках</FormLabel>
+      <FormControlLabel
+        labelPlacement="start"
+        sx={{ width: '100%', justifyContent: 'space-between', m: 0 }}
+        control={<CustomSwitch checked={state.frost} onChange={handleChange} name="frost" />}
+        label={state.frost ? 'выключить' : 'включить'}
+      />
     </FormControl>
   );
 };

@@ -11,6 +11,7 @@ import { WeatherCardHalloween } from './CardClockWeather/WeatherCardHalloween';
 import { RadioCard } from './CardRadio/RadioCard';
 import { CurrencyCard } from './CurrencyCard';
 import { DynamicContent } from './DynamicContent';
+import { NyGarland } from './NyGarland';
 import { Timers } from './CardTimerEvent/Timers';
 import { MyEvents } from './CardTimerEvent/MyEvents';
 // import { NewYearCountdown } from './NewYearCountdown';
@@ -28,16 +29,17 @@ import { rootSelectors } from 'store';
 // import snake from '../../images/winter/horse.png';
 
 export const Main = ({ onAudio }) => {
-  // const THEME_NEW_YEAR = useSelector(rootSelectors.getThemeNewYear);
+  const THEME_NEW_YEAR = useSelector(rootSelectors.getThemeNewYear);
   const THEME_MAIN_CLOCK = useSelector(rootSelectors.getThemeMainClock);
   const THEME_MAIN_WEATHER = useSelector(rootSelectors.getThemeMainWeather);
 
   return (
     <>
-      <div className="main">
+      <div className={`main${THEME_NEW_YEAR.frost ? ' ny-frost' : ''}`}>
         <div className="dashboard-grid">
           {/* Row 1: TimeHero (7 cols) + Weather (5 cols) */}
           <div className="grid-item time-hero-wrapper">
+            {THEME_NEW_YEAR.garland && <NyGarland />}
             {THEME_MAIN_CLOCK === 'clock' ? (
               <Clock />
             ) : THEME_MAIN_CLOCK === 'timeHeroHalloween' ? (
@@ -49,6 +51,7 @@ export const Main = ({ onAudio }) => {
             )}
           </div>
           <div className="grid-item weather-wrapper">
+            {THEME_NEW_YEAR.garland && <NyGarland />}
             {THEME_MAIN_WEATHER === 'weather' ? (
               <WeatherFlip />
             ) : THEME_MAIN_WEATHER === 'weatherCardHalloween' ? (
